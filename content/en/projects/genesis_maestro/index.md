@@ -1,8 +1,9 @@
 ---
 title: "Genesis Maestro: Real-to-Sim Manipulation for VLM Agents"
-summary: A Genesis simulation platform for vision-language robot agents — reconstructed manipulation scenes, stereo-estimated depth, physical interaction checks, and closed-loop evaluation from tabletop skills to long-horizon tool use.
+summary: A Genesis simulation platform for vision-language robot agents, with real-robot demonstrations of mug hanging, a puzzle box, and tool use alongside reconstructed scenes and closed-loop evaluation.
 featured_video: preview.mp4
 date: 2026-10-10
+lastmod: 2026-10-29
 tags:
   - Robot Simulation
   - VLM Agents
@@ -28,9 +29,38 @@ The same environment supports both **Maestro agents with perception, grasping, a
 @media (max-width: 600px) { .gm-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); } .gm-grid { grid-template-columns: minmax(0, 1fr); } }
 </style>
 
+## Real-robot demonstrations
+
+These three hardware demonstrations show **mug hanging, a puzzle box, and a tool-use puzzle** on a physical robot. The simulation experiments and their measurements are documented separately below. All three videos retain the full supplied clips and their original playback speed.
+
+<figure class="gm-figure">
+  <video controls muted playsinline preload="metadata" poster="real-mug.jpg" aria-label="Real robot picking up a mug and hanging it on a holder">
+    <source src="real-mug.mp4" type="video/mp4">
+    <a href="real-mug.mp4">Watch the real-robot mug-hanging demonstration.</a>
+  </video>
+  <figcaption class="gm-caption"><strong>Mug hanging · Real robot.</strong> Pick up a mug from the shelf, bring its handle to a peg, and release it onto the holder.</figcaption>
+</figure>
+
+<div class="gm-grid">
+  <figure class="gm-figure">
+    <video controls muted playsinline preload="none" poster="real-puzzle-box.jpg" aria-label="Real robot opening a puzzle box and retrieving a red block">
+      <source src="real-puzzle-box.mp4" type="video/mp4">
+      <a href="real-puzzle-box.mp4">Watch the real-robot puzzle-box demonstration.</a>
+    </video>
+    <figcaption class="gm-caption"><strong>Puzzle box · Real robot.</strong> Manipulate the box mechanism, slide the lid open, and retrieve the red block.</figcaption>
+  </figure>
+  <figure class="gm-figure">
+    <video controls muted playsinline preload="none" poster="real-tool-puzzle.jpg" aria-label="Real robot manipulating a long tool to retrieve a red block from a puzzle setup">
+      <source src="real-tool-puzzle.mp4" type="video/mp4">
+      <a href="real-tool-puzzle.mp4">Watch the real-robot tool-use puzzle demonstration.</a>
+    </video>
+    <figcaption class="gm-caption"><strong>Tool-use puzzle · Real robot.</strong> Retrieve and reposition a long tool to bring the red block out of the covered workspace.</figcaption>
+  </figure>
+</div>
+
 ## Discovering how to open a puzzle box
 
-The instruction is simply: **“Place the red block in the green tray, then release it and withdraw.”** The agent receives no mechanism description, unlocking sequence, demonstration, or task-specific strategy. It works from camera images, stereo-estimated depth, and the robot's own state and feedback.
+In this simulation experiment, the instruction is simply: **“Place the red block in the green tray, then release it and withdraw.”** The agent receives no mechanism description, unlocking sequence, demonstration, or task-specific strategy. It works from camera images, stereo-estimated depth, and the robot's own state and feedback.
 
 <figure class="gm-figure">
   <video controls muted playsinline preload="metadata" poster="featured.jpg" aria-label="Four camera views of a robot unlocking a puzzle box and placing its red block in a green tray">
@@ -71,7 +101,7 @@ The platform combines a **Franka Panda with a Robotiq 2F-85 gripper**, two exter
 
 In stereo mode, depth is estimated from rendered left/right images and feeds pointing, point clouds, grasp proposals, and geometry checks. **Hidden object poses, simulator contact measurements, and task scores stay outside the model loop.** The independent observer uses those quantities to evaluate the run.
 
-This remains a simulation: the cameras have exact calibration and no sensor noise, and asset mass and friction include declared assumptions. Reconstructed appearance is provisional. The platform is intended for controlled experiments, without claiming validated sim-to-real transfer.
+In the simulation experiments, the cameras have exact calibration and no sensor noise, and asset mass and friction include declared assumptions. Reconstructed appearance is provisional. These controlled experiments and the hardware videos above do not establish a measured sim-to-real transfer rate.
 
 ## Contact-rich tabletop manipulation
 
@@ -122,4 +152,4 @@ The evaluation spans a basic control interface and cumulative Maestro stages: **
 
 ## Relationship to my other robotics work
 
-This project complements my [bimanual Maestro work on real hardware](../maestro_bimanual/). Here, my focus is the simulation environment, asset and sensor integration, control adapters, and evaluation infrastructure. Maestro provides the agent framework; Genesis provides the physics engine; GroundedSAM, GraspGen, and FoundationStereo provide specialized perception components. The staged comparisons described here use the simulation's IK motion path; cuRobo integration is a separate supported configuration.
+This project complements my [bimanual Maestro work on real hardware](../maestro_bimanual/). The simulation work focuses on the environment, asset and sensor integration, control adapters, and evaluation infrastructure; the hardware videos document related manipulation tasks on a physical robot. Maestro provides the agent framework; Genesis provides the physics engine; GroundedSAM, GraspGen, and FoundationStereo provide specialized perception components. The staged comparisons described here use the simulation's IK motion path; cuRobo integration is a separate supported configuration.

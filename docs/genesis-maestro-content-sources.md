@@ -40,3 +40,25 @@ Posters: frame at second 5 of each website video; puzzle poster named `featured.
 
 No raw model inputs, internal reports, credentials, or server paths are included in the public page.
 No claim is made that this page establishes sim-to-real transfer or a controlled causal stage ranking.
+
+## Real-robot videos added 2026-10-29
+
+The user supplied these three videos and identified them as mug hanging and two
+puzzles. Sampled frames were inspected to map the files to the visible tasks.
+
+| Supplied filename | Website file | Poster time | Duration |
+| --- | --- | ---: | ---: |
+| varied_camera_26368109.mp4 | real-mug.mp4 | 16 s | 38.333 s |
+| varied_camera_26368109 (1).mp4 | real-puzzle-box.mp4 | 125 s | 182.400 s |
+| varied_camera_26368109-2.mp4 | real-tool-puzzle.mp4 | 150 s | 203.600 s |
+
+All are full-length 1280×720, 15 fps recordings without audio. Website copies use
+H.264 CRF 25, yuv420p and faststart, with source metadata removed. No trimming,
+frame-rate change or playback-speed change is applied. The original source files
+remain unchanged. Posters use the corresponding website filename with `.jpg`.
+
+Captions describe visible physical actions only. The videos do not establish the
+model identity, prompt conditions, degree of autonomy, trial counts, success rate,
+or sim-to-real transfer performance; the existing simulation measurements are not
+attributed to these hardware clips. The homepage retains its existing simulation
+preview; the real-robot section appears first in the project body.
